@@ -74,3 +74,34 @@ superstore-sales-analysis/
 - Show month names instead of numbers
 - Handle non-numeric input when choosing a year
 - Turn the menu into an interactive web dashboard
+
+## Problems Faced and Learnings
+
+### 1. Checking data for a specific time
+I learned how to filter data for a particular time period by converting the date column to datetime format.
+
+```python
+df["Order Date"] = pd.to_datetime(df["Order Date"])
+
+# Data for a specific year
+df[df["Order Date"].dt.year == 2017]
+
+# Data between two dates
+df[df["Order Date"].between("2017-01-01", "2017-03-31")]
+```
+
+### 2. Reading data from another file
+I learned how to load data from an external file into Python using pandas.
+
+```python
+import pandas as pd
+
+df = pd.read_csv("superstore.csv")
+```
+
+### 3. Using `groupby`
+I learned about `groupby`, which groups rows that have the same value so that I can calculate totals, averages or counts for each group.
+
+```python
+df.groupby("Category")["Sales"].sum()
+```
