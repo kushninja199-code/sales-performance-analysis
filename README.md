@@ -85,7 +85,7 @@ df["Order Date"] = pd.to_datetime(df["Order Date"])
 
 # Data for a specific year
 df[df["Order Date"].dt.year == 2017]
-
+```
 ### 2. Reading data from another file
 I learned how to load data from an external file into Python using pandas.
 
@@ -94,7 +94,6 @@ import pandas as pd
 
 df = pd.read_csv("superstore.csv")
 ```
-
 ### 3. Using `groupby`
 I learned about `groupby`, which groups rows that have the same value so that I can calculate totals, averages or counts for each group.
 
